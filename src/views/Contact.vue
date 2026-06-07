@@ -18,7 +18,7 @@
 
     <button @click="store.sendForm()">
 
-      Отправить
+      Отправить:3
 
     </button>
 
