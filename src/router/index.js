@@ -1,19 +1,27 @@
-import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
-import { createPinia } from 'pinia'
-import App from './App.vue'
 
-const pinia = createPinia()
+import Home from '../views/Home.vue'
+import Users from '../views/Users.vue'
+import Contact from '../views/Contact.vue'
+
+const routes = [
+  {
+    path: '/',
+    component: Home
+  },
+  {
+    path: '/users',
+    component: Users
+  },
+  {
+    path: '/contact',
+    component: Contact
+  }
+]
+
 const router = createRouter({
   history: createWebHistory(),
-  routes: [
-    { path: '/', component: () => import('./views/HomeView.vue') },
-    { path: '/data', component: () => import('./views/DataView.vue') },
-    { path: '/form', component: () => import('./views/FormView.vue') }
-  ]
+  routes
 })
 
-createApp(App)
-  .use(router)
-  .use(pinia)
-  .mount('#app')
+export default router
