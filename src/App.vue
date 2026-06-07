@@ -8,7 +8,7 @@
 
       <RouterLink to="/users">Пользователи</RouterLink>
 
-      <RouterLink to="/contact">Контакты</RouterLink>
+      <RouterLink to="/contact">Форма</RouterLink>
 
     </nav>
 
