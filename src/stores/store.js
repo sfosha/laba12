@@ -3,23 +3,23 @@ import { defineStore } from 'pinia'
 export const useMainStore = defineStore('main', {
   state: () => ({
     users: [],
-    firstName: '',
-    lastName: ''
+    formData: {
+      firstName: '',
+      lastName: ''
+    }
   }),
 
   actions: {
     async getUsers() {
       try {
-        // Получаем список популярных кодов статусов
-        const statusCodes = [200, 404, 500, 403, 401];
+        // Фиксированный список статусов для простоты
+        const statusCodes = [200, 404, 500];
         
-        this.users = await Promise.all(statusCodes.map(async (code) => {
-          const imageUrl = `https://http.cat/${code}.jpg`;
-          return {
-            id: code,
-            name: `Статус ${code}`,
-            image: imageUrl
-          };
+        // Создаем массив объектов с данными
+        this.users = statusCodes.map(code => ({
+          id: code,
+          name: `Статус ${code}`,
+          image: `https://http.cat/${code}.jpg`
         }));
       } catch (error) {
         console.error('Ошибка при получении данных:', error);
@@ -27,12 +27,6 @@ export const useMainStore = defineStore('main', {
     },
 
     async sendForm() {
-      const formObject = {
-        title: this.firstName,
-        body: this.lastName,
-        userId: 1
-      }
-
       try {
         const response = await fetch(
           'https://jsonplaceholder.typicode.com/posts',
@@ -41,15 +35,18 @@ export const useMainStore = defineStore('main', {
             headers: {
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify(formObject)
+            body: JSON.stringify({
+              title: this.formData.firstName,
+              body: this.formData.lastName,
+              userId: 1
+            })
           }
         )
         
-        const result = await response.json()
-        console.log(result)
-        alert('Форма успешно отправлена')
+        await response.json();
+        alert('Форма успешно отправлена');
       } catch (error) {
-        console.error('Ошибка при отправке формы:', error)
+        console.error('Ошибка при отправке:', error);
       }
     }
   }
